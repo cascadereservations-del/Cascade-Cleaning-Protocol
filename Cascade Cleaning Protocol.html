@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cascade Hideaway - Cleaning & Laundry Protocol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* --- Base & Typography --- */
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #fcfaf8;
+            color: #1f2937;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: #2a2a2a;
+        }
+        p, li, .sub { line-height: 1.8; }
+
+        /* --- Tabs Navigation --- */
+        .tabs-container {
+            position: sticky;
+            top: 0;
+            background-color: rgba(252, 250, 248, 0.95);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 50;
+            overflow-x: auto;
+            scrollbar-width: none;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .tabs-container::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            cursor: pointer;
+            padding: 1rem 0.5rem 1.25rem 0.5rem;
+            font-weight: 500;
+            color: #6b7280;
+        }
+        .tab-btn:hover { color: #555; }
+        .tab-btn.active {
+            color: #0e7770;
+            border-bottom-color: #0e7770;
+            font-weight: 600;
+        }
+
+        /* --- Tab Content & Transitions --- */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-content.active { display: block; }
+        
+        /* --- Card & Layout Styles --- */
+        .guide-card {
+            background-color: #ffffff;
+            border: 1px solid #f0e7dc;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 0.75rem;
+        }
+        .guide-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+        }
+
+        /* --- Custom Elements --- */
+        .highlight-text { color: #0e7770; font-weight: 700; }
+        .feature-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+            padding: 1.25rem;
+            background-color: #f8f6f4;
+            border-radius: 0.5rem;
+            border: 1px solid #eee;
+        }
+        .feature-card .icon {
+            font-size: 1.5rem;
+            line-height: 1;
+            color: #0e7770;
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+            width: 2rem;
+            text-align: center;
+        }
+        .callout {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid;
+            margin: 1rem 0;
+        }
+        .callout.info { background-color: #f0f9ff; border-color: #0ea5e9; }
+        .callout.warning { background-color: #fffbeb; border-color: #f59e0b; }
+        .callout.danger { background-color: #fef2f2; border-color: #ef4444; }
+
+        /* Calculator Styles */
+        .calculator-grid { background-color: #f7faf9; border-radius: 0.5rem; padding: 1.5rem; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+        
+        <header class="text-center my-8 md:my-12">
+            <h1 id="home-button" class="text-4xl md:text-6xl font-bold tracking-tight cursor-pointer highlight-text" title="Back to Dashboard">Cascade Hideaway Protocol</h1>
+            <p class="text-lg md:text-xl text-gray-700 mt-4 max-w-3xl mx-auto">An interactive guide to hotel-level laundry, cleaning, and maintenance for consistent, professional results.</p>
+        </header>
+
+        <div class="tabs-container shadow-sm mb-8">
+            <nav class="flex -mb-px justify-start md:justify-center text-lg space-x-6 px-4" aria-label="Tabs">
+                <button class="tab-btn active py-4 px-2" data-tab="dashboard"><i class="fas fa-home mr-2"></i>Dashboard</button>
+                <button class="tab-btn py-4 px-2" data-tab="laundry"><i class="fas fa-soap mr-2"></i>Laundry Protocol</button>
+                <button class="tab-btn py-4 px-2" data-tab="fabrics"><i class="fas fa-couch mr-2"></i>Sofas & Carpets</button>
+                <button class="tab-btn py-4 px-2" data-tab="cleaning"><i class="fas fa-spray-can mr-2"></i>General Cleaning</button>
+                <button class="tab-btn py-4 px-2" data-tab="sourcing"><i class="fas fa-link mr-2"></i>Sourcing & Links</button>
+            </nav>
+        </div>
+
+        <main id="main-content" class="tab-content-wrapper min-h-screen">
+            
+            <section id="dashboard" class="tab-content active space-y-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-center">Comprehensive Home Care Protocol</h2>
+                <p class="text-center text-gray-700 max-w-3xl mx-auto">Your central guide to achieving impeccable, hotel-level standards in every aspect of property care. Select a protocol below to begin.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="guide-card p-8 rounded-lg text-center cursor-pointer transition-all duration-300 hover:bg-teal-50" onclick="document.querySelector('[data-tab=laundry]').click()">
+                        <p class="text-4xl mb-4">🧺</p>
+                        <h3 class="font-bold text-2xl mb-2">Laundry Protocol</h3>
+                        <p class="text-gray-700">Master precision dosing, stain treatment, and the critical no-conditioner mandate for superior linen care.</p>
+                    </div>
+                    <div class="guide-card p-8 rounded-lg text-center cursor-pointer transition-all duration-300 hover:bg-amber-50" onclick="document.querySelector('[data-tab=fabrics]').click()">
+                        <p class="text-4xl mb-4">🛋️</p>
+                        <h3 class="font-bold text-2xl mb-2">Sofas & Carpets</h3>
+                        <p class="text-gray-700">Implement preventative measures and effective deodorizing techniques for fresh, well-maintained fabrics.</p>
+                    </div>
+                    <div class="guide-card p-8 rounded-lg text-center cursor-pointer transition-all duration-300 hover:bg-green-50" onclick="document.querySelector('[data-tab=cleaning]').click()">
+                        <p class="text-4xl mb-4">🧼</p>
+                        <h3 class="font-bold text-2xl mb-2">General Cleaning</h3>
+                        <p class="text-gray-700">Tackle kitchen grease, maintain drains, and prevent mold with targeted, professional-grade methods.</p>
+                    </div>
+                    <div class="guide-card p-8 rounded-lg text-center cursor-pointer transition-all duration-300 hover:bg-gray-50" onclick="document.querySelector('[data-tab=sourcing]').click()">
+                        <p class="text-4xl mb-4">🛒</p>
+                        <h3 class="font-bold text-2xl mb-2">Sourcing & Links</h3>
+                        <p class="text-gray-700">Access a curated list of recommended products, local sourcing tips, and helpful reference videos.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="laundry" class="tab-content space-y-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-center">🧺 Laundry Precision Protocol</h2>
+                <p class="text-center text-gray-700 max-w-3xl mx-auto">This systematic process ensures all linens are impeccably clean, fresh, and durable. The focus is on enzymatic cleaning, correct dosing, and eliminating harmful residues for hotel-quality results.</p>
+                
+                <div class="guide-card p-6 md:p-8">
+                    <h3 class="text-2xl font-semibold mb-6 text-center highlight-text">The Step-by-Step Laundry Workflow</h3>
+                    <div class="space-y-8">
+                        <div class="feature-card">
+                            <span class="icon">1️⃣</span>
+                            <div>
+                                <h4 class="font-bold text-xl">Sort & Pre-Treat Stains: The Foundation</h4>
+                                <p class="text-gray-700 text-sm mt-2">
+                                    <strong class="block text-gray-800 mb-2">The Logic:</strong> Heat from the wash cycle and dryer acts as a chemical catalyst, permanently setting most organic stains. This first step is non-negotiable for salvaging linens and avoiding costly replacements.
+                                </p>
+                                <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mt-2">
+                                    <li><strong>Separate by Color AND Fabric Type:</strong> Whites / Lights / Darks. Crucially, wash heavy towels separately from lighter sheets to prevent lint transfer and abrasion damage that wears fabrics out faster.</li>
+                                    <li><strong>Inspect Meticulously:</strong> Check pillowcase edges for makeup, duvet cover corners for oils, and fitted sheet centers for any marks. Train your eyes to spot faint stains.</li>
+                                    <li><strong>Targeted Treatment:</strong> Apply an enzyme spray or a paste of detergent and water directly to stains. Let it sit for at least 15-30 minutes to allow the enzymes to begin breaking down the soil before the main wash.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="feature-card">
+                            <span class="icon">2️⃣</span>
+                            <div>
+                                <h4 class="font-bold text-xl">Select an HE Enzyme Detergent</h4>
+                                <p class="text-gray-700 text-sm mt-2">
+                                    <strong class="block text-gray-800 mb-2">The Science of Enzymes:</strong> High-Efficiency (HE) detergents are low-sudsing to protect modern washers. The "enzyme" part is key: these are biological catalysts that target and break down specific types of soil. Think of them as tiny scissors cutting up complex stains into smaller pieces the water can wash away.
+                                </p>
+                                <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs bg-white p-3 rounded-md border">
+                                    <div>
+                                        <h5 class="font-bold text-teal-700">Protease</h5>
+                                        <p class="text-gray-600">Targets protein stains like blood, sweat, and food. <br/><strong>Local Example:</strong> Ariel Powder/Gel</p>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-teal-700">Amylase</h5>
+                                        <p class="text-gray-600">Targets starch stains like sauces, rice, and chocolate. <br/><strong>Local Example:</strong> Tide Powder</p>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-bold text-teal-700">Lipase</h5>
+                                        <p class="text-gray-600">Targets fat/oil stains like body oils, grease, and lipstick. <br/><strong>Local Example:</strong> Ariel/Tide Power Gels</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="feature-card">
+                            <span class="icon">3️⃣</span>
+                            <div>
+                                <h4 class="font-bold text-xl">The No-Conditioner Mandate: A Critical Protocol</h4>
+                                <p class="text-gray-700 text-sm mt-2">
+                                    <strong class="block text-gray-800 mb-2">The Problem with Fabric Conditioner:</strong> Traditional fabric softeners deposit a waxy, water-repellent (hydrophobic) coating on fibers. This is counterproductive to professional cleaning.
+                                </p>
+                                <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 mt-2">
+                                    <li><strong>It Ruins Towels:</strong> This coating flattens the absorbent loops of towels, drastically reducing their ability to absorb water and making them feel greasy over time.</li>
+                                    <li><strong>It Harms Your Machine:</strong> The waxy residue builds up inside the washer drum and hoses, creating a sticky film called biofilm that traps bacteria and causes musty, hard-to-remove odors.</li>
+                                    <li><strong>The Professional Alternative:</strong> After drying, use a light mist of a <span class="font-semibold">Laundry Finishing Spray (Fabric Cologne)</span>, like those from Powerclean. This adds a crisp feel and pleasant scent without any damaging residue.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="guide-card p-6 md:p-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-center highlight-text">Precision Dosing Calculator</h3>
+                    <div class="callout info">
+                        <p><i class="fas fa-info-circle mr-2"></i>This calculator provides a professional baseline. <strong class="font-semibold">Always prioritize the manufacturer's label on the product packaging</strong>, especially for new products or different concentrations.</p>
+                    </div>
+                    <div class="calculator-grid grid md:grid-cols-2 gap-8 items-start">
+                        <div class="space-y-4">
+                            <div>
+                                <label for="linenWeight" class="block font-medium mb-1">Linen Weight (kg)</label>
+                                <input type="number" id="linenWeight" min="1" max="10" value="7" class="w-full p-2 border rounded-md focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                            </div>
+                            <div>
+                                <label for="soilLevel" class="block font-medium mb-1">Soil Level</label>
+                                <select id="soilLevel" class="w-full p-2 border rounded-md focus:ring-2 focus:ring-teal-500 focus:border-teal-500">
+                                    <option value="light">Light (Refresh)</option>
+                                    <option value="standard" selected>Standard (Typical Use)</option>
+                                    <option value="heavy">Heavy (Stained)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="doseResultContainer" class="bg-white p-4 rounded-lg border-2 border-teal-100">
+                            <h4 class="font-bold mb-3 text-lg text-gray-800">Calculated Base Doses:</h4>
+                            <ul class="space-y-3 text-sm">
+                                <li class="flex justify-between items-center"><span><i class="fas fa-tint mr-2 text-blue-500"></i>Liquid Detergent:</span> <strong id="doseResult" class="text-lg highlight-text">35 mL</strong></li>
+                                <li class="flex justify-between items-center"><span><i class="fas fa-braille mr-2 text-gray-500"></i>Powder Equivalent:</span> <strong id="gramResult" class="text-lg text-gray-800">39 g</strong></li>
+                                <li class="flex justify-between items-center border-t pt-3 mt-3"><span><i class="fas fa-vial mr-2 text-amber-500"></i>Oxy Bleach (For Whites):</span> <strong id="oxyBleachResult" class="text-lg text-amber-600 font-bold">5 Caps (25 mL)</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="sachetGuide" class="mt-6 bg-gray-50 p-6 rounded-md border">
+                        <h4 class="font-semibold text-center text-lg mb-4">Sachet Conversion & Stain-Fighting Guide</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                            <!-- Oily Stains -->
+                            <div class="bg-white p-4 border rounded-lg">
+                                <h5 class="font-bold text-center mb-2">For Oily Stains (Makeup, Grease)</h5>
+                                <p class="text-xs text-center text-gray-500 mb-3">Liquids excel at cutting through oil.</p>
+                                <div class="text-center border-b pb-2 mb-2">
+                                    <p class="font-semibold text-teal-700">Top Pick: Ariel Power Gel</p>
+                                    <p id="arielGelSachetResult" class="text-lg font-bold">~0.6 Sachets</p>
+                                    <p id="arielGelSachetFraction" class="text-xs text-gray-500">(approx. ⅔ Sachet)</p>
+                                </div>
+                                <div class="text-center">
+                                    <p class="font-semibold text-gray-600">Value Pick: Surf Liquid</p>
+                                    <p id="surfLiquidSachetResult" class="text-lg font-bold">~0.5 Sachets</p>
+                                    <p id="surfLiquidSachetFraction" class="text-xs text-gray-500">(approx. ½ Sachet)</p>
+                                </div>
+                            </div>
+                            <!-- General Stains -->
+                            <div class="bg-white p-4 border rounded-lg">
+                                <h5 class="font-bold text-center mb-2">For General Stains (Food, Dirt)</h5>
+                                <p class="text-xs text-center text-gray-500 mb-3">Powders offer strong overall performance.</p>
+                                <div class="text-center border-b pb-2 mb-2">
+                                    <p class="font-semibold text-teal-700">Top Pick: Ariel Powder</p>
+                                    <p id="arielPowderSachetResult" class="text-lg font-bold">~0.6 Sachets</p>
+                                    <p id="arielPowderSachetFraction" class="text-xs text-gray-500">(approx. ⅔ Sachet)</p>
+                                </div>
+                                <div class="text-center">
+                                    <p class="font-semibold text-gray-600">Value Pick: Surf Powder</p>
+                                    <p id="surfPowderSachetResult" class="text-lg font-bold">~0.6 Sachets</p>
+                                    <p id="surfPowderSachetFraction" class="text-xs text-gray-500">(approx. ⅔ Sachet)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="fabrics" class="tab-content space-y-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-center">🛋️ Sofas & Carpets: Odor-Free Comfort</h2>
+                <p class="text-center text-gray-700 max-w-3xl mx-auto">The key to maintaining large fabrics is consistent prevention and targeted, gentle treatment. Aggressive deep cleaning should be a last resort to protect fabric integrity and colorfastness.</p>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="guide-card p-6 md:p-8">
+                        <h3 class="font-semibold text-xl mb-4"><i class="fas fa-shield-alt mr-2 highlight-text"></i>Preventative Maintenance First</h3>
+                        <p class="text-sm mb-4 text-gray-600">Stopping odors before they start is far more effective and less labor-intensive than trying to remove them later.</p>
+                        <ul class="space-y-3 list-disc list-inside text-gray-700">
+                            <li><strong>Vacuum Thoroughly & Weekly:</strong> Use upholstery and crevice tools to remove the biofilm of dust, skin cells, crumbs, and hair that bacteria feed on to cause odors.</li>
+                            <li><strong>Ventilate After Checkout:</strong> Open windows for at least 20 minutes. This allows trapped moisture and volatile organic compounds (VOCs) from previous occupants to escape from fabrics.</li>
+                            <li><strong>Address Spills Immediately:</strong> Blot spills with a clean, dry cloth to absorb as much liquid as possible. Do not rub, as this pushes the stain deeper into the fibers and can damage the fabric structure.</li>
+                            <li><strong>Enforce House Rules:</strong> A strict no-smoking and no-pet policy is the most effective way to prevent stubborn, deep-set odors from smoke tar and animal dander.</li>
+                        </ul>
+                    </div>
+                    <div class="guide-card p-6 md:p-8">
+                        <h3 class="font-semibold text-xl mb-4"><i class="fas fa-wind mr-2 highlight-text"></i>Effective Deodorizing Techniques</h3>
+                        <p class="text-sm mb-4 text-gray-600">When odors do occur, use these methods to neutralize them at the source rather than just masking them with fragrance.</p>
+                        <ul class="space-y-3 list-disc list-inside text-gray-700">
+                            <li><span class="font-semibold">Baking Soda (Sodium Bicarbonate):</span> This alkaline powder absorbs moisture and neutralizes acidic odors. Sprinkle it liberally, let it sit for at least an hour, then vacuum thoroughly.</li>
+                            <li><span class="font-semibold">White Vinegar Solution:</span> A 1:1 mix of white vinegar and water is a powerful natural deodorizer. The acetic acid neutralizes alkaline odors (like ammonia from sweat). Mist lightly and allow it to air dry; the vinegar smell will dissipate completely as it dries, taking other odors with it.</li>
+                            <li><span class="font-semibold">Enzyme Cleaners:</span> For organic spills (food, vomit, etc.), an enzyme cleaner (e.g., <span class="highlight-text">Pawsafe, Wonderhome Naturals</span>) is essential. It releases proteins that chemically break down and digest the odor-causing bacteria, eliminating the smell permanently.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cleaning" class="tab-content space-y-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-center">🧼 General Cleaning: Kitchen & Bath Protocol</h2>
+                 <p class="text-center text-gray-700 max-w-3xl mx-auto">Use the right tool for the job. These protocols focus on specific problem areas like grease, clogs, and humidity-driven mold, which are common challenges in the Philippine climate.</p>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="guide-card p-6 md:p-8">
+                        <h3 class="font-semibold text-xl mb-4"><i class="fas fa-fire-alt mr-2 highlight-text"></i>Kitchen Degreasing</h3>
+                        <p class="text-gray-700 mb-4">Cooking oils aerosolize and settle on surfaces, creating a sticky polymer film that traps dirt. A dedicated alkaline degreaser is needed to saponify (chemically turn to soap) and lift this film.</p>
+                        <ul class="space-y-3 list-disc list-inside">
+                            <li>Use a product like <span class="font-semibold">Mr. Muscle Kitchen Cleaner</span> on stovetops, backsplashes, and range hoods.</li>
+                            <li><span class="font-semibold">Allow 2-3 minutes of dwell time.</span> This is crucial for the chemical reaction to break down the hardened grease. Don't just spray and wipe.</li>
+                            <li>Wipe with a damp cloth, then rinse the surface with a clean, wet cloth to remove any chemical residue and prevent streaking.</li>
+                        </ul>
+                    </div>
+                    <div class="guide-card p-6 md:p-8">
+                        <h3 class="font-semibold text-xl mb-4"><i class="fas fa-wrench mr-2 highlight-text"></i>Proactive Drain Maintenance</h3>
+                        <p class="text-gray-700 mb-4">Slow drains are a frequent guest annoyance. Proactive care with the right chemicals is far better than an emergency plumbing call.</p>
+                         <ul class="space-y-3 list-disc list-inside">
+                            <li>For slow drains caused by hair and soap scum, a caustic cleaner like <span class="font-semibold">Mr. Muscle Drain Gel</span> is effective as it dissolves organic matter. Follow dosage and dwell times precisely.</li>
+                            <li><span class="font-semibold">Monthly Maintenance:</span> Pour a cup of baking soda, followed by a cup of vinegar, down each drain. Let it fizz for 30 mins, then flush with a kettle of boiling water to clear buildup.</li>
+                            <li class="callout danger text-sm"><strong class="block">CRITICAL SAFETY:</strong> Never, ever mix drain cleaners (caustic) with other chemicals, especially bleach or acid-based toilet cleaners. This can create highly toxic chlorine gas. Always wear eye and skin protection and ensure maximum ventilation.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="guide-card p-6 md:p-8 mt-8">
+                     <h3 class="font-semibold text-xl mb-4 text-center"><i class="fas fa-tint-slash mr-2 highlight-text"></i>Preventing Mold & Yellowing in High Humidity</h3>
+                     <p class="text-center text-gray-700 max-w-3xl mx-auto mb-6">In a tropical climate, controlling moisture is 90% of the battle against mold and yellowing stains. Your primary goal is to keep surfaces dry.</p>
+                     <div class="grid md:grid-cols-2 gap-8">
+                         <div>
+                             <h4 class="font-bold">Restoring Yellowed Grout & Plastics</h4>
+                             <p class="text-sm text-gray-700">For yellowed grout, scrub with a thick paste of <span class="font-semibold">powdered oxygen bleach</span> and hot water. For plastics (like A/C units or toilet seats), the "Retr0bright Method" using <span class="highlight-text">Volume 40 peroxide cream</span> (a hair developer available at Watsons or online) and UV light (sunlight) can reverse chemical yellowing.</p>
+                         </div>
+                         <div>
+                             <h4 class="font-bold">Eliminating & Preventing Mold</h4>
+                             <p class="text-sm text-gray-700">For hard surfaces like tiles and silicone sealant, a solution of <span class="font-semibold">1 part chlorine bleach (e.g., Zonrox) to 10 parts water</span> is an effective killer. Let it dwell for 10 minutes, then scrub and rinse thoroughly. <br/><strong class="block mt-2">Prevention is Key:</strong> Ensure good ventilation by running exhaust fans for 30 minutes *after* showers and fix any and all leaks immediately.</li></p>
+                         </div>
+                     </div>
+                </div>
+            </section>
+            
+            <section id="sourcing" class="tab-content space-y-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-center">🛒 Sourcing & Quick Links</h2>
+                <p class="text-center text-gray-700 max-w-3xl mx-auto">A curated list of essential products, local sourcing tips for the Philippines, and reference videos. Use the search bar to quickly filter the list.</p>
+                <div class="guide-card p-6 md:p-8">
+                    <input type="search" id="productSearch" class="w-full p-3 border rounded-md mb-6 focus:ring-2 focus:ring-teal-500" placeholder="Start typing to filter products and links...">
+                    <div id="searchBlocks" class="grid md:grid-cols-2 gap-x-8 gap-y-6">
+                        <div>
+                            <h3 class="font-bold text-lg mb-2 highlight-text">Detergents & Laundry</h3>
+                            <ul class="space-y-2 text-sm">
+                                <li data-search-term="surf professional surf matic powder liquid detergent"><strong>Surf Professional / Matic:</strong> <a href="https://shopee.ph/search?keyword=Surf%20Professional" target="_blank" class="text-blue-600 hover:underline">Shopee</a>, <a href="https://www.lazada.com.ph/catalog/?q=Surf%20Professional" target="_blank" class="text-blue-600 hover:underline">Lazada</a>, <a href="https://www.youtube.com/watch?v=T0oKVZAmq8k" target="_blank" class="text-blue-600 hover:underline">Video</a></li>
+                                <li data-search-term="powerclean he liquid detergent"><strong>Powerclean HE Liquid:</strong> <a href="https://powerclean.com.ph/product/liquid-detergent/" target="_blank" class="text-blue-600 hover:underline">Brand Site</a>, <a href="https://www.facebook.com/powercleanofficial/videos/powerclean-he-liquid-detergent-is-now-available-in-new-and-improved-sachet-packa/1413863769687020/" target="_blank" class="text-blue-600 hover:underline">Video</a></li>
+                                <li data-search-term="oxygen bleach zonrox oxy"><strong>Oxygen Bleach (Zonrox Oxy):</strong> <a href="https://shopee.ph/search?keyword=Zonrox%20Oxy%20Bleach" target="_blank" class="text-blue-600 hover:underline">Shopee</a>, <a href="https://www.youtube.com/watch?v=QsQFqZz1wHc" target="_blank" class="text-blue-600 hover:underline">Video</a></li>
+                                <li data-search-term="powerclean fabric cologne linen spray"><strong>Powerclean Fabric Cologne:</strong> <a href="https://www.facebook.com/powercleanofficial/videos/fabric-cologne/626965880157461/" target="_blank" class="text-blue-600 hover:underline">Brand Site</a>, <a href="https://m.facebook.com/powercleanofficial/videos/freshen-up-your-fabrics-with-the-scent-of-summer-introducingpowercleans-new-fabr/792386839990038/" target="_blank" class="text-blue-600 hover:underline">Video</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-2 highlight-text">Cleaners & Specialty</h3>
+                            <ul class="space-y-2 text-sm">
+                                <li data-search-term="mr muscle kitchen cleaner degreaser"><strong>Mr. Muscle Kitchen Cleaner:</strong> <a href="https://shopee.ph/search?keyword=mr%20muscle%20kitchen" target="_blank" class="text-blue-600 hover:underline">Shopee</a>, <a href="https://www.youtube.com/watch?v=WCfxG38wQOw" target="_blank" class="text-blue-600 hover:underline">How-to</a></li>
+                                <li data-search-term="mr muscle drain unblocker gel clog"><strong>Mr. Muscle Drain Unblocker:</strong> <a href="https://www.lazada.com.ph/catalog/?q=mr%20muscle%20drain" target="_blank" class="text-blue-600 hover:underline">Lazada</a>, <a href="https://www.youtube.com/watch?v=9sg2a3e0VnU" target="_blank" class="text-blue-600 hover:underline">Demo</a></li>
+                                <li data-search-term="enzyme cleaner pawsafe wonderhome"><strong>Enzyme Cleaner (Pawsafe):</strong> <a href="https://shopee.ph/search?keyword=pawsafe%20enzyme%20cleaner" target="_blank" class="text-blue-600 hover:underline">Shopee</a></li>
+                                <li data-search-term="hydrogen peroxide cream volume 40 bremod"><strong>Peroxide Cream (Vol 40):</strong> <a href="https://www.lazada.com.ph/catalog/?q=bremod%20developer%2040" target="_blank" class="text-blue-600 hover:underline">Lazada (Beauty Supply)</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="text-center mt-16 pt-8 border-t border-gray-200">
+            <p class="text-sm text-gray-500"><i class="fas fa-lock text-xs mr-1"></i>This guide is the proprietary cleaning protocol of CASCADE HIDEAWAY.</p>
+            <p class="text-xs text-gray-400">© <span id="year"></span> Cascade Hideaway. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const tabs = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const mainContent = document.getElementById('main-content');
+        const homeButton = document.getElementById('home-button');
+        let activeTabIndex = 0;
+
+        function updateActiveTab(newIndex) {
+            if (newIndex < 0 || newIndex >= tabs.length) return;
+            const oldIndex = activeTabIndex;
+            if (oldIndex === newIndex) return;
+
+            tabs[oldIndex].classList.remove('active');
+            tabContents[oldIndex].classList.remove('active');
+            
+            tabs[newIndex].classList.add('active');
+            tabContents[newIndex].classList.add('active');
+            
+            activeTabIndex = newIndex;
+
+            tabs[newIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => updateActiveTab(index));
+        });
+
+        homeButton.addEventListener('click', () => {
+            if (activeTabIndex !== 0) updateActiveTab(0);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        let touchstartX = 0;
+        mainContent.addEventListener('touchstart', e => touchstartX = e.changedTouches[0].screenX, { passive: true });
+        mainContent.addEventListener('touchend', e => {
+            const touchendX = e.changedTouches[0].screenX;
+            if (touchendX < touchstartX - 75) updateActiveTab(activeTabIndex + 1);
+            if (touchendX > touchstartX + 75) updateActiveTab(activeTabIndex - 1);
+        });
+
+        const searchInput = document.getElementById('productSearch');
+        if (searchInput) {
+            searchInput.addEventListener('input', e => {
+                const filter = e.target.value.toLowerCase().trim();
+                document.querySelectorAll('#sourcing [data-search-term]').forEach(item => {
+                    const searchTerm = item.getAttribute('data-search-term').toLowerCase();
+                    item.style.display = !filter || searchTerm.includes(filter) ? 'list-item' : 'none';
+                });
+            });
+        }
+        
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Comprehensive Calculator Logic
+        const weightInput = document.getElementById('linenWeight');
+        const soilSelect = document.getElementById('soilLevel');
+        
+        const doseResult = document.getElementById('doseResult');
+        const gramResult = document.getElementById('gramResult');
+        const oxyBleachResult = document.getElementById('oxyBleachResult');
+        
+        const arielGelSachetResult = document.getElementById('arielGelSachetResult');
+        const arielGelSachetFraction = document.getElementById('arielGelSachetFraction');
+        const surfLiquidSachetResult = document.getElementById('surfLiquidSachetResult');
+        const surfLiquidSachetFraction = document.getElementById('surfLiquidSachetFraction');
+        const arielPowderSachetResult = document.getElementById('arielPowderSachetResult');
+        const arielPowderSachetFraction = document.getElementById('arielPowderSachetFraction');
+        const surfPowderSachetResult = document.getElementById('surfPowderSachetResult');
+        const surfPowderSachetFraction = document.getElementById('surfPowderSachetFraction');
+
+        function decimalToFraction(decimal) {
+            if (decimal < 0.2) return '(less than ¼)';
+            if (decimal < 0.3) return '(approx. ¼)';
+            if (decimal < 0.4) return '(approx. ⅓)';
+            if (decimal < 0.6) return '(approx. ½)';
+            if (decimal < 0.7) return '(approx. ⅔)';
+            if (decimal < 0.9) return '(approx. ¾)';
+            if (decimal < 1.2) return '(approx. 1)';
+            if (decimal < 1.4) return '(approx. 1¼)';
+            if (decimal < 1.6) return '(approx. 1½)';
+            if (decimal < 1.9) return '(approx. 1¾)';
+            return `(approx. ${Math.round(decimal)})`;
+        }
+
+        const calculateDose = () => {
+            if (!weightInput) return;
+            let weight = parseFloat(weightInput.value) || 7;
+            const soilLevel = soilSelect.value;
+            const multipliers = { light: 0.8, standard: 1.0, heavy: 1.2 };
+            
+            // Base Calculations
+            let dose_mL = Math.round(weight * 5 * multipliers[soilLevel]);
+            dose_mL = Math.max(15, dose_mL); // Minimum dose
+            let dose_g = Math.round(dose_mL * 1.1);
+            let oxy_dose_mL = Math.round(weight * 3);
+            let oxy_caps = Math.max(1, Math.ceil(oxy_dose_mL / 5));
+
+            // Update UI for base doses
+            doseResult.textContent = `${dose_mL} mL`;
+            gramResult.textContent = `${dose_g} g`;
+            oxyBleachResult.textContent = `${oxy_caps} Cap${oxy_caps > 1 ? 's' : ''} (${oxy_caps * 5} mL)`;
+
+            // Sachet Calculations (based on common PH sizes from user guide)
+            const arielGelSachetSize = 58; // mL
+            const surfLiquidSachetSize = 64; // mL
+            const arielPowderSachetSize = 66; // g
+            const surfPowderSachetSize = 65; // g
+            
+            const arielGelSachets = dose_mL / arielGelSachetSize;
+            const surfLiquidSachets = dose_mL / surfLiquidSachetSize;
+            const arielPowderSachets = dose_g / arielPowderSachetSize;
+            const surfPowderSachets = dose_g / surfPowderSachetSize;
+
+            // Update UI for sachets
+            arielGelSachetResult.textContent = `~${arielGelSachets.toFixed(1)} Sachets`;
+            surfLiquidSachetResult.textContent = `~${surfLiquidSachets.toFixed(1)} Sachets`;
+            arielPowderSachetResult.textContent = `~${arielPowderSachets.toFixed(1)} Sachets`;
+            surfPowderSachetResult.textContent = `~${surfPowderSachets.toFixed(1)} Sachets`;
+            
+            arielGelSachetFraction.textContent = `${decimalToFraction(arielGelSachets)} Sachet`;
+            surfLiquidSachetFraction.textContent = `${decimalToFraction(surfLiquidSachets)} Sachet`;
+            arielPowderSachetFraction.textContent = `${decimalToFraction(arielPowderSachets)} Sachet`;
+            surfPowderSachetFraction.textContent = `${decimalToFraction(surfPowderSachets)} Sachet`;
+        };
+
+        if (weightInput) {
+            weightInput.addEventListener('input', calculateDose);
+            soilSelect.addEventListener('change', calculateDose);
+            calculateDose();
+        }
+    });
+    </script>
+</body>
+</html>
+
